@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: SteamOS Playability Dataset
+message: >-
+  If you use this dataset, please cite it. Verdict columns are DERIVED from Valve's
+  declared compatibility data plus a published spec model — they are not measured
+  benchmarks. Please carry that distinction into anything you publish.
+type: dataset
+authors:
+  - name: SteamFPS
+    website: "https://steamfps.com"
+repository-code: "https://github.com/xpressmike/steamos-playability-dataset"
+url: "https://steamfps.com/state-of-steamos"
+abstract: >-
+  Per-game SteamOS playability data for 15,958 Steam titles, joined across four
+  independent sources over one catalogue: derived Steam Machine / Steam Deck /
+  Steam Frame playability verdicts, Valve's declared Steam Deck compatibility
+  categories and controller-support levels, ProtonDB community compatibility tiers
+  with report counts, Steam-declared recommended RAM/VRAM, and multiplayer
+  categories. Each column is labelled declared, community or derived, so a reuser
+  can tell a stated fact from a community report from an inference.
+keywords:
+  - Steam
+  - SteamOS
+  - Steam Deck
+  - Steam Machine
+  - Proton
+  - Linux gaming
+  - game compatibility
+  - open data
+license: CC-BY-4.0
