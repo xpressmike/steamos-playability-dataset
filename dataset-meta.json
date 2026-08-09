@@ -1,0 +1,19 @@
+{
+  "data_as_of": "2026-06-27",
+  "rows": 15958,
+  "columns": 32,
+  "files": {
+    "steamfps-games.csv": {
+      "bytes": 4648302,
+      "sha256": "1874a45760b214a8fa21b5f6bf9d342ce1f00fe4fd6226b1a8da164e2f88c894"
+    },
+    "steamfps-games.jsonl": {
+      "bytes": 13977336,
+      "sha256": "4229d02f0c57696e1e4ef737aa68a46ed71fa5338ad71cc75de311509a9a7955"
+    },
+    "steamfps-summary.json": {
+      "bytes": 869,
+      "sha256": "e9c3740dc19acb937ef4d45547d8ca51e3d346f67543b66eaae01c4fefe92f86"
+    }
+  }
+}

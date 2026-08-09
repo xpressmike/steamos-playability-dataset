@@ -1,0 +1,42 @@
+{
+  "generated_from": "steamfps.com catalogue",
+  "data_as_of": "2026-06-27",
+  "rows": 15958,
+  "machine_verdict_medium": {
+    "unknown": 6125,
+    "green": 8268,
+    "red": 1565
+  },
+  "machine_verdict_high": {
+    "unknown": 6125,
+    "green": 8268,
+    "red": 1565
+  },
+  "deck_category": {
+    "unknown": 5890,
+    "playable": 5200,
+    "verified": 2880,
+    "unsupported": 1988
+  },
+  "protondb_tier": {
+    "gold": 3473,
+    "platinum": 4631,
+    "silver": 909,
+    "borked": 201,
+    "bronze": 311
+  },
+  "controller_support": {
+    "full": 5044,
+    "partial": 2615
+  },
+  "with_protondb_tier": 9525,
+  "with_recommended_ram": 8118,
+  "with_recommended_vram": 797,
+  "recommended_ram_above_16gb": 119,
+  "recommended_vram_above_8gb": 12,
+  "with_measured_deck_fps": 215,
+  "with_measured_machine_fps": 0,
+  "local_coop": 1434,
+  "coop": 2873,
+  "pvp": 2730
+}
