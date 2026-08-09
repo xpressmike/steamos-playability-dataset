@@ -1,39 +1,39 @@
 {
   "generated_from": "steamfps.com catalogue",
   "data_as_of": "2026-06-27",
-  "rows": 15958,
+  "rows": 15965,
   "machine_verdict_medium": {
-    "unknown": 6125,
-    "green": 8268,
+    "unknown": 6127,
+    "green": 8273,
     "red": 1564,
     "yellow": 1
   },
   "machine_verdict_high": {
-    "unknown": 6125,
-    "green": 8266,
+    "unknown": 6127,
+    "green": 8271,
     "red": 1565,
     "yellow": 2
   },
   "deck_category": {
-    "unknown": 5891,
-    "playable": 5201,
-    "verified": 2880,
+    "unknown": 5893,
+    "playable": 5202,
+    "verified": 2884,
     "unsupported": 1986
   },
   "protondb_tier": {
     "gold": 3473,
-    "platinum": 4631,
+    "platinum": 4638,
     "silver": 909,
     "borked": 201,
     "bronze": 311
   },
   "controller_support": {
-    "full": 5044,
-    "partial": 2615
+    "full": 5053,
+    "partial": 2620
   },
-  "with_protondb_tier": 9525,
-  "with_recommended_ram": 8118,
-  "with_recommended_vram": 797,
+  "with_protondb_tier": 9532,
+  "with_recommended_ram": 8188,
+  "with_recommended_vram": 803,
   "recommended_ram_above_16gb": 119,
   "recommended_vram_above_8gb": 12,
   "with_deck_fps": 217,
@@ -42,6 +42,6 @@
   "with_measured_machine_fps": 0,
   "machine_tiers_differentiated": 3,
   "local_coop": 1434,
-  "coop": 2873,
-  "pvp": 2730
+  "coop": 2876,
+  "pvp": 2731
 }

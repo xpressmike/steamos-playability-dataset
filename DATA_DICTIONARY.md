@@ -1,6 +1,6 @@
 # Data dictionary
 
-One row per game, 33 columns, 15,958 rows. Every column below names **where the value comes from**,
+One row per game, 33 columns, 15,965 rows. Every column below names **where the value comes from**,
 because that is the difference between a number you can cite and a number you cannot.
 
 ## The provenance rule (read this first)
@@ -68,7 +68,7 @@ method — [steamfps.com/methodology](https://steamfps.com/methodology) — not 
 | Column | Type | Source | Notes |
 |---|---|---|---|
 | `protondb_tier` | enum | **ProtonDB** | `platinum` / `gold` / `silver` / `bronze` / `borked`. Shown verbatim; we never convert a tier into an FPS number, and neither should you — a tier says whether it *runs*, not how fast. |
-| `protondb_reports` | int | ProtonDB | Number of community reports. Populated for 9,525 games. |
+| `protondb_reports` | int | ProtonDB | Number of community reports. Populated for 9,532 games. |
 | `protondb_confidence` | enum | ProtonDB | ProtonDB's own confidence in the tier. |
 
 ### Steam-declared hardware & features
@@ -90,7 +90,7 @@ method — [steamfps.com/methodology](https://steamfps.com/methodology) — not 
 ## Known limitations
 
 - **The three Machine tiers almost never carry independent information.** Only
-  **3 of 15,958 rows** differ across Low/Medium/High — all of them
+  **3 of 15,965 rows** differ across Low/Medium/High — all of them
   hand-authored entries. Every derived row is all-green, all-red or all-unknown.
   The derived model reads Steam's SteamOS compatibility category, which is a single per-game signal,
   so it cannot currently distinguish settings tiers; the columns exist because measured and
@@ -98,7 +98,7 @@ method — [steamfps.com/methodology](https://steamfps.com/methodology) — not 
   present the three columns as if they were three separate measurements.** If you want one verdict
   per game, take any one of them.
 
-- **Coverage is not all of Steam.** 15,958 rows mined from SteamSpy by lifetime owners, plus curated
+- **Coverage is not all of Steam.** 15,965 rows mined from SteamSpy by lifetime owners, plus curated
   hot titles. Percentages here describe *this catalogue*, not the Steam store.
 - **Sparsity is real and load-bearing.** Fewer than one game in ten states VRAM; only 217 carry a
   measured Deck frame-rate. Any analysis that silently drops empty cells will overstate its own

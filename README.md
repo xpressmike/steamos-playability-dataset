@@ -1,13 +1,13 @@
 # SteamOS Playability Dataset
 
-**15,958 Steam games, scored for Valve's SteamOS hardware — Steam Machine, Steam Deck and Steam
+**15,965 Steam games, scored for Valve's SteamOS hardware — Steam Machine, Steam Deck and Steam
 Frame — joined with community Proton reports and Steam-declared hardware requirements.**
 
 Open data under [CC BY 4.0](LICENSE) — see [NOTICE.md](NOTICE.md) for scope and upstream credit.
 No key, no signup, no rate limit.
 
 ```
-steamfps-games.csv       4.6 MB   15,958 rows × 33 columns
+steamfps-games.csv       4.6 MB   15,965 rows × 33 columns
 steamfps-games.jsonl    13.3 MB   same rows, one JSON object per line
 steamfps-summary.json    3 KB     pre-computed counts (the numbers cited below)
 dataset-meta.json                 vintage, row/column counts, SHA-256 per file
@@ -30,25 +30,25 @@ sources at once have had no answer:
 
 | Signal | Coverage | Source |
 |---|---|---|
-| Steam Machine verdict (Low/Med/High) | 15,958 | **Derived** by us |
-| Steam Deck compatibility category | 15,958 | Valve, declared |
-| ProtonDB tier + report count | 9,525 | ProtonDB community |
-| Controller support level | 7,659 | Valve, declared |
-| Recommended RAM | 8,118 | Steam store page |
-| Recommended VRAM | 797 | Steam store page |
+| Steam Machine verdict (Low/Med/High) | 15,965 | **Derived** by us |
+| Steam Deck compatibility category | 15,965 | Valve, declared |
+| ProtonDB tier + report count | 9,532 | ProtonDB community |
+| Controller support level | 7,673 | Valve, declared |
+| Recommended RAM | 8,188 | Steam store page |
+| Recommended VRAM | 803 | Steam store page |
 | Measured Deck frame-rate | 217 | Community measurement |
-| Multiplayer / co-op / local co-op | 15,958 | Valve, declared |
+| Multiplayer / co-op / local co-op | 15,965 | Valve, declared |
 
 A few things it says (all reproducible from the CSV — that's the point):
 
-- **201 of 9,525** ProtonDB-rated games are community-reported **Borked** — they do not run at all
+- **201 of 9,532** ProtonDB-rated games are community-reported **Borked** — they do not run at all
   on the layer every SteamOS device depends on.
 - **119 games recommend more than 16 GB of RAM**, and **12 more than 8 GB of VRAM** — above what the
   Steam Machine holds.
-- Only **797 of 8,118** games with published requirements state a VRAM figure at all. "Will it fit
+- Only **803 of 8,188** games with published requirements state a VRAM figure at all. "Will it fit
   in 8 GB?" usually **cannot be answered from the store page**, which is a finding in itself.
 - **1,434 games declare local or split-screen co-op** — the living-room slice, and far smaller
-  than the 2,873 that declare co-op of any kind.
+  than the 2,876 that declare co-op of any kind.
 - The three per-tier verdict columns agree on all but **3 rows**: the derived
   model reads one compatibility signal per game and cannot split settings tiers. Treat them as one
   verdict unless they differ.
@@ -91,7 +91,7 @@ This dataset is useful **because** it is explicit about what it doesn't know. Th
    of the box". Neither says anything about how fast. We never convert tiers into FPS, and the
    translation doesn't exist.
 
-Coverage is 15,958 games mined from SteamSpy by lifetime owners plus curated recent releases — a
+Coverage is 15,965 games mined from SteamSpy by lifetime owners plus curated recent releases — a
 large cross-section of Steam, not all of it. Percentages describe this catalogue.
 
 ## Provenance and upstream credit
