@@ -1,6 +1,6 @@
 # Data dictionary
 
-One row per game, 32 columns, 15,958 rows. Every column below names **where the value comes from**,
+One row per game, 33 columns, 15,958 rows. Every column below names **where the value comes from**,
 because that is the difference between a number you can cite and a number you cannot.
 
 ## The provenance rule (read this first)
@@ -11,11 +11,13 @@ wrong:
 | Kind | Meaning | Columns |
 |---|---|---|
 | **Declared** | Valve states it on the Steam store page. A fact about the listing. | `deck_category`, `controller_support`, `recommended_ram_gb`, `recommended_vram_gb`, `coop`, `local_coop`, `pvp`, `genres` |
-| **Community** | Players reported it. Real-world, uneven sample size — always read the accompanying report count. | `protondb_*`, `deck_measured_*`, `machine_measured_*` |
+| **Community** | Players reported it. Real-world, uneven sample size — always read the accompanying report count. | `protondb_*`, `deck_fps`/`deck_reports`, `machine_fps`/`machine_reports` (when the matching `*_provenance` says so) |
 | **Derived** | **Our** inference from declared data plus a published spec model. **Not a benchmark.** | `machine_low/medium/high`, `deck_verdict`, `frame_*` |
 
-**No column in this dataset is a measured Steam Machine frame-rate unless
-`machine_measured_fps` is populated** (currently 1 game). Our verdicts describe expected
+**A frame-rate column tells you nothing on its own — read it together with the matching
+`*_provenance` column.** `machine_fps` is populated for 6 games and every one of
+them is *estimated*; **not a single row carries a measured Steam Machine frame-rate**. On the Deck
+side all 217 populated rows are genuine community measurements. Our verdicts describe expected
 playability, not measured performance. Treat a derived verdict as an opinion with a documented
 method — [steamfps.com/methodology](https://steamfps.com/methodology) — not as a test result.
 
@@ -37,11 +39,11 @@ method — [steamfps.com/methodology](https://steamfps.com/methodology) — not 
 
 | Column | Type | Source | Notes |
 |---|---|---|---|
-| `machine_low`, `machine_medium`, `machine_high` | enum | **Derived** | `green` / `yellow` / `red` / `unknown`, per settings tier. `unknown` means we had no signal strong enough to call it — it is not a soft "no". **These three columns currently always agree** (see below). |
+| `machine_low`, `machine_medium`, `machine_high` | enum | **Derived** | `green` / `yellow` / `red` / `unknown`, per settings tier. `unknown` means we had no signal strong enough to call it — it is not a soft "no". **They agree on all but 3 rows** (see below). |
 | `machine_resolution` | string | Derived | The tier's target resolution, e.g. `1080p`. |
-| `machine_provenance` | enum | SteamFPS | `derived` for every generated row. Becomes `community` when player submissions overwrite it. |
-| `machine_measured_fps` | int \| empty | **Community** | Median submitted FPS at Medium, authenticated submitters only. Almost always empty — this is the honest state of Steam Machine measurement today. |
-| `machine_measured_reports` | int \| empty | Community | How many submissions back that number. **1 report is an anecdote.** |
+| `machine_provenance` | enum | SteamFPS | `derived` on generated rows, `estimated` on hand-authored ones, `community` where player submissions landed. **This is the column that tells you how much weight a verdict or frame-rate can bear.** |
+| `machine_fps` | int \| empty | Varies — see `machine_provenance` | A representative frame-rate where we hold one (6 rows, all currently **estimated** on hand-authored entries). Empty everywhere else, which is the honest state of Steam Machine measurement today. |
+| `machine_reports` | int \| empty | Community | How many submissions back that number, when it came from submissions. **1 report is an anecdote.** |
 
 ### Steam Deck
 
@@ -49,8 +51,9 @@ method — [steamfps.com/methodology](https://steamfps.com/methodology) — not 
 |---|---|---|---|
 | `deck_category` | enum | **Steam (declared)** | Valve's own badge: `verified` / `playable` / `unsupported` / `unknown`. The most authoritative column in the file. |
 | `deck_verdict` | enum | Derived | Our green/yellow/red call at the Deck's native 800p. |
-| `deck_measured_fps` | int \| empty | **Community** | Real measured frame-rate from deck-verified.games. Populated for 215 games — the rest genuinely have no community measurement. |
-| `deck_measured_reports` | int \| empty | Community | Sample size behind it. Read it before quoting the FPS. |
+| `deck_provenance` | enum | SteamFPS | `community` where a real measurement landed, `derived` otherwise. |
+| `deck_fps` | int \| empty | **Community** | Real measured frame-rate from deck-verified.games. Populated for 217 games — the rest genuinely have no community measurement. |
+| `deck_reports` | int \| empty | Community | Sample size behind it. Read it before quoting the FPS. |
 
 ### Steam Frame (VR)
 
@@ -86,8 +89,9 @@ method — [steamfps.com/methodology](https://steamfps.com/methodology) — not 
 
 ## Known limitations
 
-- **The three Machine tiers carry no independent information — yet.** Across all 15,958 rows only
-  three combinations occur: all-green, all-red, all-unknown. Zero rows differ between Low and High.
+- **The three Machine tiers almost never carry independent information.** Only
+  **3 of 15,958 rows** differ across Low/Medium/High — all of them
+  hand-authored entries. Every derived row is all-green, all-red or all-unknown.
   The derived model reads Steam's SteamOS compatibility category, which is a single per-game signal,
   so it cannot currently distinguish settings tiers; the columns exist because measured and
   community-submitted data *is* per-tier and will populate them unevenly as it arrives. **Do not
@@ -96,7 +100,7 @@ method — [steamfps.com/methodology](https://steamfps.com/methodology) — not 
 
 - **Coverage is not all of Steam.** 15,958 rows mined from SteamSpy by lifetime owners, plus curated
   hot titles. Percentages here describe *this catalogue*, not the Steam store.
-- **Sparsity is real and load-bearing.** Fewer than one game in ten states VRAM; only 215 carry a
+- **Sparsity is real and load-bearing.** Fewer than one game in ten states VRAM; only 217 carry a
   measured Deck frame-rate. Any analysis that silently drops empty cells will overstate its own
   precision — report the denominator.
 - **Duplicate games exist upstream.** Steam sometimes lists the same game under several appids. The

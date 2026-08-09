@@ -7,7 +7,7 @@ Open data under [CC BY 4.0](LICENSE) — see [NOTICE.md](NOTICE.md) for scope an
 No key, no signup, no rate limit.
 
 ```
-steamfps-games.csv       4.4 MB   15,958 rows × 32 columns
+steamfps-games.csv       4.6 MB   15,958 rows × 33 columns
 steamfps-games.jsonl    13.3 MB   same rows, one JSON object per line
 steamfps-summary.json    3 KB     pre-computed counts (the numbers cited below)
 dataset-meta.json                 vintage, row/column counts, SHA-256 per file
@@ -36,7 +36,7 @@ sources at once have had no answer:
 | Controller support level | 7,659 | Valve, declared |
 | Recommended RAM | 8,118 | Steam store page |
 | Recommended VRAM | 797 | Steam store page |
-| Measured Deck frame-rate | 215 | Community measurement |
+| Measured Deck frame-rate | 217 | Community measurement |
 | Multiplayer / co-op / local co-op | 15,958 | Valve, declared |
 
 A few things it says (all reproducible from the CSV — that's the point):
@@ -47,8 +47,11 @@ A few things it says (all reproducible from the CSV — that's the point):
   Steam Machine holds.
 - Only **797 of 8,118** games with published requirements state a VRAM figure at all. "Will it fit
   in 8 GB?" usually **cannot be answered from the store page**, which is a finding in itself.
-- **1,434 games declare local or split-screen co-op** — the living-room slice, and far smaller than
-  the 2,873 that declare co-op of any kind.
+- **1,434 games declare local or split-screen co-op** — the living-room slice, and far smaller
+  than the 2,873 that declare co-op of any kind.
+- The three per-tier verdict columns agree on all but **3 rows**: the derived
+  model reads one compatibility signal per game and cannot split settings tiers. Treat them as one
+  verdict unless they differ.
 
 ## Load it
 
@@ -77,9 +80,10 @@ WHERE protondb_tier <> '' GROUP BY 1 ORDER BY 2 DESC;
 This dataset is useful **because** it is explicit about what it doesn't know. Three rules:
 
 1. **Our verdicts are derived, not measured.** They come from Valve's compatibility data plus a
-   [published spec model](https://steamfps.com/methodology) — not from running the game. Exactly
-   **one** row in this file carries a measured Steam Machine frame-rate. Calling a derived verdict a
-   benchmark is the single most common way to misuse this data.
+   [published spec model](https://steamfps.com/methodology) — not from running the game.
+   **Not one row carries a *measured* Steam Machine frame-rate**; 6 carry an
+   *estimated* one, and `machine_provenance` tells you which is which on every row. Calling a derived
+   verdict a benchmark is the single most common way to misuse this data.
 2. **Empty is not zero.** An empty `controller_support` means Steam declares no category, not that
    the game lacks a gamepad. An empty `recommended_vram_gb` means the store page is silent. Report
    your denominator.

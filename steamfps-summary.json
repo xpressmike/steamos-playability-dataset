@@ -5,18 +5,20 @@
   "machine_verdict_medium": {
     "unknown": 6125,
     "green": 8268,
-    "red": 1565
+    "red": 1564,
+    "yellow": 1
   },
   "machine_verdict_high": {
     "unknown": 6125,
-    "green": 8268,
-    "red": 1565
+    "green": 8266,
+    "red": 1565,
+    "yellow": 2
   },
   "deck_category": {
-    "unknown": 5890,
-    "playable": 5200,
+    "unknown": 5891,
+    "playable": 5201,
     "verified": 2880,
-    "unsupported": 1988
+    "unsupported": 1986
   },
   "protondb_tier": {
     "gold": 3473,
@@ -34,8 +36,11 @@
   "with_recommended_vram": 797,
   "recommended_ram_above_16gb": 119,
   "recommended_vram_above_8gb": 12,
-  "with_measured_deck_fps": 215,
+  "with_deck_fps": 217,
+  "with_measured_deck_fps": 217,
+  "with_machine_fps": 6,
   "with_measured_machine_fps": 0,
+  "machine_tiers_differentiated": 3,
   "local_coop": 1434,
   "coop": 2873,
   "pvp": 2730
