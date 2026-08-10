@@ -17,7 +17,7 @@ wrong:
 **A frame-rate column tells you nothing on its own — read it together with the matching
 `*_provenance` column.** `machine_fps` is populated for 6 games and every one of
 them is *estimated*; **not a single row carries a measured Steam Machine frame-rate**. On the Deck
-side all 217 populated rows are genuine community measurements. Our verdicts describe expected
+side all 241 populated rows are genuine community measurements. Our verdicts describe expected
 playability, not measured performance. Treat a derived verdict as an opinion with a documented
 method — [steamfps.com/methodology](https://steamfps.com/methodology) — not as a test result.
 
@@ -52,7 +52,7 @@ method — [steamfps.com/methodology](https://steamfps.com/methodology) — not 
 | `deck_category` | enum | **Steam (declared)** | Valve's own badge: `verified` / `playable` / `unsupported` / `unknown`. The most authoritative column in the file. |
 | `deck_verdict` | enum | Derived | Our green/yellow/red call at the Deck's native 800p. |
 | `deck_provenance` | enum | SteamFPS | `community` where a real measurement landed, `derived` otherwise. |
-| `deck_fps` | int \| empty | **Community** | Real measured frame-rate from deck-verified.games. Populated for 217 games — the rest genuinely have no community measurement. |
+| `deck_fps` | int \| empty | **Community** | Real measured frame-rate from deck-verified.games. Populated for 241 games — the rest genuinely have no community measurement. |
 | `deck_reports` | int \| empty | Community | Sample size behind it. Read it before quoting the FPS. |
 
 ### Steam Frame (VR)
@@ -100,7 +100,7 @@ method — [steamfps.com/methodology](https://steamfps.com/methodology) — not 
 
 - **Coverage is not all of Steam.** 15,965 rows mined from SteamSpy by lifetime owners, plus curated
   hot titles. Percentages here describe *this catalogue*, not the Steam store.
-- **Sparsity is real and load-bearing.** Fewer than one game in ten states VRAM; only 217 carry a
+- **Sparsity is real and load-bearing.** Fewer than one game in ten states VRAM; only 241 carry a
   measured Deck frame-rate. Any analysis that silently drops empty cells will overstate its own
   precision — report the denominator.
 - **Duplicate games exist upstream.** Steam sometimes lists the same game under several appids. The

@@ -4,16 +4,16 @@
   "columns": 33,
   "files": {
     "steamfps-games.csv": {
-      "bytes": 4778781,
-      "sha256": "3c50024299243425719028fe3f335603f11471a3ed554d738cf076e7fae94d9b"
+      "bytes": 4778901,
+      "sha256": "ca6db71e677affc45ebf3483f1c8590673e3551f082670024372c216cf493f44"
     },
     "steamfps-games.jsonl": {
-      "bytes": 13856346,
-      "sha256": "025b19347e433d8879cba0570d1d96ae20c02b51bfa55b715949b8bd8976184a"
+      "bytes": 13856370,
+      "sha256": "89426f62a1de241320d94ca4c2934306a480e69129930da13d6012a7cec5f229"
     },
     "steamfps-summary.json": {
       "bytes": 989,
-      "sha256": "c4bbf885830e83d9604f0d3f13d88a986cfb0f60c56e1e08a19c89b0a7c5c01d"
+      "sha256": "a6a3bb92bd404019dabc58314db8d2ba0ea0ba2aca2e6f10364f2cb56ea09d3d"
     }
   }
 }

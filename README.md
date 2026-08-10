@@ -36,7 +36,7 @@ sources at once have had no answer:
 | Controller support level | 7,673 | Valve, declared |
 | Recommended RAM | 8,188 | Steam store page |
 | Recommended VRAM | 803 | Steam store page |
-| Measured Deck frame-rate | 217 | Community measurement |
+| Measured Deck frame-rate | 241 | Community measurement |
 | Multiplayer / co-op / local co-op | 15,965 | Valve, declared |
 
 A few things it says (all reproducible from the CSV — that's the point):
